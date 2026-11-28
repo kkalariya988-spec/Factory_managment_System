@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'route_names.dart';
+
+// Auth
 import '../../features/auth/presentation/pages/login_screen.dart';
 import '../../features/auth/presentation/pages/create_account_screen.dart';
 import '../../features/auth/presentation/pages/employee_id_login_screen.dart';
@@ -7,28 +9,46 @@ import '../../features/auth/presentation/pages/forgot_password_screen.dart';
 import '../../features/auth/presentation/pages/otp_verification_screen.dart';
 import '../../features/auth/presentation/pages/reset_password_screen.dart';
 import '../../features/auth/presentation/pages/success_screen.dart';
+
+// Dashboard & Shell
 import '../../features/dashboard/presentation/pages/main_layout.dart';
 import '../../features/dashboard/presentation/pages/dashboard_screen.dart';
-import '../../features/dashboard/presentation/pages/machines_screen.dart';
-import '../../features/dashboard/presentation/pages/add_machine_screen.dart';
-import '../../features/dashboard/presentation/pages/materials_screen.dart';
-import '../../features/dashboard/presentation/pages/add_material_screen.dart';
-import '../../features/dashboard/presentation/pages/alerts_screen.dart';
-import '../../features/dashboard/presentation/pages/profile_screen.dart';
-import '../../features/dashboard/presentation/pages/inventory_screen.dart';
-import '../../features/dashboard/presentation/pages/finished_goods_screen.dart';
-import '../../features/dashboard/presentation/pages/dispatch_tracking_screen.dart';
-import '../../features/dashboard/presentation/pages/purchase_order_screen.dart';
-import '../../features/dashboard/presentation/pages/quality_inspection_screen.dart';
-import '../../features/dashboard/presentation/pages/production_monitoring_screen.dart';
-import '../../features/dashboard/presentation/pages/reports_analytics_screen.dart';
-import '../../features/dashboard/presentation/pages/generate_report_screen.dart';
-import '../../features/dashboard/presentation/pages/supplier_management_screen.dart';
-import '../../features/dashboard/presentation/pages/user_management_screen.dart';
+import '../../features/dashboard/presentation/pages/menu_screen.dart';
+
+// Machines
+import '../../features/machines/presentation/pages/machines_screen.dart';
+import '../../features/machines/presentation/pages/add_machine_screen.dart';
 import '../../features/machines/presentation/pages/cnc_planning_screen.dart';
 import '../../features/machines/presentation/pages/add_cnc_plan_screen.dart';
-import '../../features/dashboard/presentation/pages/menu_screen.dart';
-import '../../features/dashboard/presentation/pages/notifications_screen.dart';
+
+// Materials
+import '../../features/materials/presentation/pages/materials_screen.dart';
+import '../../features/materials/presentation/pages/add_material_screen.dart';
+
+// Alerts & Notifications
+import '../../features/alerts/presentation/pages/alerts_screen.dart';
+import '../../features/alerts/presentation/pages/notifications_screen.dart';
+
+// Profile & Users
+import '../../features/profile/presentation/pages/profile_screen.dart';
+import '../../features/profile/presentation/pages/user_management_screen.dart';
+
+// Inventory & Goods
+import '../../features/inventory/presentation/pages/inventory_screen.dart';
+import '../../features/inventory/presentation/pages/finished_goods_screen.dart';
+
+// Production & Quality
+import '../../features/production/presentation/pages/production_monitoring_screen.dart';
+import '../../features/production/presentation/pages/dispatch_tracking_screen.dart';
+import '../../features/production/presentation/pages/quality_inspection_screen.dart';
+
+// Orders & Suppliers
+import '../../features/orders/presentation/pages/purchase_order_screen.dart';
+import '../../features/suppliers/presentation/pages/supplier_management_screen.dart';
+
+// Reports
+import '../../features/reports/presentation/pages/reports_analytics_screen.dart';
+import '../../features/reports/presentation/pages/generate_report_screen.dart';
 
 class AppRouter {
   AppRouter._();
