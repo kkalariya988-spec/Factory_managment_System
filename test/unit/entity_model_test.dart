@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:factory_monitering/features/auth/domain/entities/user.dart';
 import 'package:factory_monitering/features/auth/data/models/user_model.dart';
-import 'package:factory_monitering/features/machines/domain/entities/machine.dart';
 import 'package:factory_monitering/features/machines/data/models/machine_model.dart';
 import 'package:factory_monitering/features/materials/domain/entities/material_item.dart';
 import 'package:factory_monitering/features/materials/data/models/material_model.dart';
