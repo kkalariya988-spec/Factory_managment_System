@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:factory_monitering/machines/add_cnc_plan_screen.dart';
+import 'package:factory_monitering/features/machines/presentation/pages/add_cnc_plan_screen.dart';
 
 class CncPlanningScreen extends StatefulWidget {
   const CncPlanningScreen({Key? key}) : super(key: key);

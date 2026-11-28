@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'create_account_screen.dart';
-import 'employee_id_login_screen.dart';
 import 'forgot_password_screen.dart';
-import '../dashboard/main_layout.dart';
+import 'package:factory_monitering/features/dashboard/presentation/pages/main_layout.dart';
 
-class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+class EmployeeIdLoginScreen extends StatefulWidget {
+  const EmployeeIdLoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  State<EmployeeIdLoginScreen> createState() => _EmployeeIdLoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
   bool _obscurePassword = true;
   bool _rememberMe = false;
 
@@ -20,13 +18,20 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 40),
               // Logo/Title
               Text(
                 'FACTORY',
@@ -67,8 +72,8 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 32),
 
-              // Email Field
-              _buildLabel('Email', Icons.person_outline),
+              // Employee ID Field
+              _buildLabel('Employee ID', Icons.person_outline),
               const SizedBox(height: 8),
               TextField(
                 decoration: InputDecoration(
@@ -154,11 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                   TextButton(
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: Size.zero,
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     onPressed: () {
                       Navigator.push(
                         context,
@@ -206,65 +207,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
-
-              // Employee ID Button
-              SizedBox(
-                width: double.infinity,
-                height: 52,
-                child: OutlinedButton.icon(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const EmployeeIdLoginScreen()),
-                    );
-                  },
-                  icon: const Icon(Icons.person_outline, color: Colors.black),
-                  label: Text(
-                    'Use Employee ID',
-                    style: GoogleFonts.inter(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black,
-                    ),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    side: BorderSide(color: Colors.grey[300]!),
-                  ),
-                ),
-              ),
               
-              // Create Account Link
-              Center(
-                child: GestureDetector(
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const CreateAccountScreen()),
-                    );
-                  },
-                  child: RichText(
-                    text: TextSpan(
-                      style: GoogleFonts.inter(
-                        color: Colors.black87,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      children: const [
-                        TextSpan(text: "Don't have an account? "),
-                        TextSpan(
-                          text: 'Create Account',
-                          style: TextStyle(color: Color(0xFF2563EB)),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 60),
               
               // Version
               Center(

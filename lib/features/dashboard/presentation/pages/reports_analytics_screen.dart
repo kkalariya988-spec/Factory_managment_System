@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:factory_monitering/dashboard/generate_report_screen.dart';
+import 'package:factory_monitering/features/dashboard/presentation/pages/generate_report_screen.dart';
 
 class ReportsAnalyticsScreen extends StatefulWidget {
   const ReportsAnalyticsScreen({Key? key}) : super(key: key);

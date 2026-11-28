@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../auth/login_screen.dart';
+import 'package:factory_monitering/features/auth/presentation/pages/login_screen.dart';
 import 'machines_screen.dart';
 import 'materials_screen.dart';
 import 'production_monitoring_screen.dart';
@@ -10,7 +10,7 @@ import 'dispatch_tracking_screen.dart';
 import 'supplier_management_screen.dart';
 import 'purchase_order_screen.dart';
 import 'inventory_screen.dart';
-import '../machines/cnc_planning_screen.dart';
+import 'package:factory_monitering/features/machines/presentation/pages/cnc_planning_screen.dart';
 import 'user_management_screen.dart';
 import 'reports_analytics_screen.dart';
 
