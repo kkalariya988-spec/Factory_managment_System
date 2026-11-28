@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'add_machine_screen.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 import 'machines_menu_drawer.dart';
 
 class MachinesScreen extends StatelessWidget {
@@ -128,10 +129,7 @@ class MachinesScreen extends StatelessWidget {
               height: 52,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const AddMachineScreen()),
-                  );
+                  NavigationService.navigateTo(RouteNames.addMachine);
                 },
                 icon: const Icon(Icons.add, color: Colors.white, size: 20),
                 label: Text(

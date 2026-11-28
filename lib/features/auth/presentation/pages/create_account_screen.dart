@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:factory_monitering/features/dashboard/presentation/pages/main_layout.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});
@@ -150,10 +151,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => const MainLayout()),
-                    );
+                    NavigationService.replaceWith(RouteNames.mainLayout);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF2563EB),

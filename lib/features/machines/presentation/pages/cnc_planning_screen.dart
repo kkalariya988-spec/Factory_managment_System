@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:factory_monitering/features/machines/presentation/pages/add_cnc_plan_screen.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 
 class CncPlanningScreen extends StatefulWidget {
   const CncPlanningScreen({Key? key}) : super(key: key);
@@ -236,10 +237,7 @@ class _CncPlanningScreenState extends State<CncPlanningScreen> {
               width: double.infinity,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const AddCncPlanScreen()),
-                  );
+                  NavigationService.navigateTo(RouteNames.addCncPlan);
                 },
                 icon: const Icon(Icons.add, color: Colors.white),
                 label: const Text('Add CNC plan', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),

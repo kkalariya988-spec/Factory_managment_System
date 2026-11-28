@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'reset_password_screen.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
   const OtpVerificationScreen({super.key});
@@ -156,10 +157,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                 height: 52,
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const ResetPasswordScreen()),
-                    );
+                    NavigationService.navigateTo(RouteNames.resetPassword);
                   },
                   icon: const Icon(Icons.verified_user_outlined, color: Colors.white, size: 20),
                   label: Text(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:factory_monitering/features/reports/presentation/pages/generate_report_screen.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 
 class ReportsAnalyticsScreen extends StatefulWidget {
   const ReportsAnalyticsScreen({Key? key}) : super(key: key);
@@ -95,12 +96,7 @@ class _ReportsAnalyticsScreenState extends State<ReportsAnalyticsScreen> {
                 height: 50,
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const GenerateReportScreen(),
-                      ),
-                    );
+                    NavigationService.navigateTo(RouteNames.generateReport);
                   },
                   icon: const Icon(Icons.add, color: Colors.white),
                   label: const Text(

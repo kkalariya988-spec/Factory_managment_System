@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'forgot_password_screen.dart';
-import 'package:factory_monitering/features/dashboard/presentation/pages/main_layout.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 
 class EmployeeIdLoginScreen extends StatefulWidget {
   const EmployeeIdLoginScreen({super.key});
@@ -161,10 +161,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
                   TextButton(
                     style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => const ForgotPasswordScreen()),
-                      );
+                      NavigationService.navigateTo(RouteNames.forgotPassword);
                     },
                     child: Text(
                       'Forgot Password?',
@@ -185,10 +182,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => const MainLayout()),
-                    );
+                    NavigationService.replaceWith(RouteNames.mainLayout);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF2563EB),

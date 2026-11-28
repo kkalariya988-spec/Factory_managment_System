@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:factory_monitering/features/production/presentation/pages/production_monitoring_screen.dart';
-import 'package:factory_monitering/features/production/presentation/pages/quality_inspection_screen.dart';
-import 'package:factory_monitering/features/inventory/presentation/pages/finished_goods_screen.dart';
-import 'package:factory_monitering/features/production/presentation/pages/dispatch_tracking_screen.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 
 class MachinesMenuDrawer extends StatelessWidget {
   const MachinesMenuDrawer({super.key});
@@ -29,7 +27,7 @@ class MachinesMenuDrawer extends StatelessWidget {
                 ),
                 child: IconButton(
                   icon: const Icon(Icons.arrow_back, color: Colors.black, size: 20),
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: () => NavigationService.goBack(),
                   constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
                   padding: EdgeInsets.zero,
                 ),
@@ -39,44 +37,32 @@ class MachinesMenuDrawer extends StatelessWidget {
             _buildDrawerItem(
               title: 'Production Monitoring',
               onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const ProductionMonitoringScreen()),
-                );
+                NavigationService.goBack();
+                NavigationService.navigateTo(RouteNames.productionMonitoring);
               },
             ),
             const Divider(height: 1, color: Color(0xFFEEEEEE)),
             _buildDrawerItem(
               title: 'Quality Inspection',
               onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const QualityInspectionScreen()),
-                );
+                NavigationService.goBack();
+                NavigationService.navigateTo(RouteNames.qualityInspection);
               },
             ),
             const Divider(height: 1, color: Color(0xFFEEEEEE)),
             _buildDrawerItem(
               title: 'Finished Goods',
               onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const FinishedGoodsScreen()),
-                );
+                NavigationService.goBack();
+                NavigationService.navigateTo(RouteNames.finishedGoods);
               },
             ),
             const Divider(height: 1, color: Color(0xFFEEEEEE)),
             _buildDrawerItem(
               title: 'Dispatch Tracking',
               onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const DispatchTrackingScreen()),
-                );
+                NavigationService.goBack();
+                NavigationService.navigateTo(RouteNames.dispatchTracking);
               },
             ),
             const Divider(height: 1, color: Color(0xFFEEEEEE)),

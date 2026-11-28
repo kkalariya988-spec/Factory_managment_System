@@ -1,18 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:factory_monitering/features/auth/presentation/pages/login_screen.dart';
-import 'package:factory_monitering/features/machines/presentation/pages/machines_screen.dart';
-import 'package:factory_monitering/features/machines/presentation/pages/cnc_planning_screen.dart';
-import 'package:factory_monitering/features/materials/presentation/pages/materials_screen.dart';
-import 'package:factory_monitering/features/production/presentation/pages/production_monitoring_screen.dart';
-import 'package:factory_monitering/features/production/presentation/pages/quality_inspection_screen.dart';
-import 'package:factory_monitering/features/production/presentation/pages/dispatch_tracking_screen.dart';
-import 'package:factory_monitering/features/inventory/presentation/pages/finished_goods_screen.dart';
-import 'package:factory_monitering/features/inventory/presentation/pages/inventory_screen.dart';
-import 'package:factory_monitering/features/suppliers/presentation/pages/supplier_management_screen.dart';
-import 'package:factory_monitering/features/orders/presentation/pages/purchase_order_screen.dart';
-import 'package:factory_monitering/features/profile/presentation/pages/user_management_screen.dart';
-import 'package:factory_monitering/features/reports/presentation/pages/reports_analytics_screen.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
@@ -34,7 +23,7 @@ class _MenuScreenState extends State<MenuScreen> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => NavigationService.goBack(),
         ),
         title: Text(
           'MENU',
@@ -68,19 +57,19 @@ class _MenuScreenState extends State<MenuScreen> {
               ),
               if (_machinesExpanded) ...[
                 _buildSubMenuItem('Machines List', () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const MachinesScreen()));
+                  NavigationService.navigateTo(RouteNames.machines);
                 }),
                 _buildSubMenuItem('Production Monitoring', () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const ProductionMonitoringScreen()));
+                  NavigationService.navigateTo(RouteNames.productionMonitoring);
                 }),
                 _buildSubMenuItem('Quality Inspection', () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const QualityInspectionScreen()));
+                  NavigationService.navigateTo(RouteNames.qualityInspection);
                 }),
                 _buildSubMenuItem('Finished Goods', () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const FinishedGoodsScreen()));
+                  NavigationService.navigateTo(RouteNames.finishedGoods);
                 }),
                 _buildSubMenuItem('Dispatch Tracking', () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const DispatchTrackingScreen()));
+                  NavigationService.navigateTo(RouteNames.dispatchTracking);
                 }),
               ],
               const SizedBox(height: 8),
@@ -97,16 +86,16 @@ class _MenuScreenState extends State<MenuScreen> {
               ),
               if (_materialsExpanded) ...[
                 _buildSubMenuItem('Materials List', () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const MaterialsScreen()));
+                  NavigationService.navigateTo(RouteNames.materials);
                 }),
                 _buildSubMenuItem('Supplier Management', () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const SupplierManagementScreen()));
+                  NavigationService.navigateTo(RouteNames.supplierManagement);
                 }),
                 _buildSubMenuItem('Purchase Orders', () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const PurchaseOrderScreen()));
+                  NavigationService.navigateTo(RouteNames.purchaseOrder);
                 }),
                 _buildSubMenuItem('Inventory Tracking', () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const InventoryScreen()));
+                  NavigationService.navigateTo(RouteNames.inventory);
                 }),
               ],
               const SizedBox(height: 24),
@@ -116,7 +105,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 icon: Icons.settings_suggest_outlined,
                 title: 'CNC Planning',
                 onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const CncPlanningScreen()));
+                  NavigationService.navigateTo(RouteNames.cncPlanning);
                 },
               ),
               const SizedBox(height: 8),
@@ -124,7 +113,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 icon: Icons.analytics_outlined,
                 title: 'Reports & Analytics',
                 onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const ReportsAnalyticsScreen()));
+                  NavigationService.navigateTo(RouteNames.reportsAnalytics);
                 },
               ),
               const SizedBox(height: 24),
@@ -134,18 +123,14 @@ class _MenuScreenState extends State<MenuScreen> {
                 icon: Icons.manage_accounts_outlined,
                 title: 'User Management',
                 onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const UserManagementScreen()));
+                  NavigationService.navigateTo(RouteNames.userManagement);
                 },
               ),
               const SizedBox(height: 32),
               Center(
                 child: TextButton.icon(
                   onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(builder: (context) => const LoginScreen()),
-                      (route) => false,
-                    );
+                    NavigationService.replaceWith(RouteNames.login);
                   },
                   icon: const Icon(Icons.logout, color: Colors.red),
                   label: Text(

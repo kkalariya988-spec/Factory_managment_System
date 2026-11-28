@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'success_screen.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -86,10 +87,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 height: 52,
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const SuccessScreen()),
-                    );
+                    NavigationService.navigateTo(RouteNames.success);
                   },
                   icon: const Icon(Icons.lock_outline, color: Colors.white, size: 20),
                   label: Text(

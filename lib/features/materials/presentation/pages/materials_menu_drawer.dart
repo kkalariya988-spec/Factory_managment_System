@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:factory_monitering/features/suppliers/presentation/pages/supplier_management_screen.dart';
-import 'package:factory_monitering/features/orders/presentation/pages/purchase_order_screen.dart';
-import 'package:factory_monitering/features/inventory/presentation/pages/inventory_screen.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 
 class MaterialsMenuDrawer extends StatelessWidget {
   const MaterialsMenuDrawer({super.key});
@@ -28,7 +27,7 @@ class MaterialsMenuDrawer extends StatelessWidget {
                 ),
                 child: IconButton(
                   icon: const Icon(Icons.arrow_back, color: Colors.black, size: 20),
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: () => NavigationService.goBack(),
                   constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
                   padding: EdgeInsets.zero,
                 ),
@@ -38,33 +37,24 @@ class MaterialsMenuDrawer extends StatelessWidget {
             _buildDrawerItem(
               title: 'Supplier Management',
               onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const SupplierManagementScreen()),
-                );
+                NavigationService.goBack();
+                NavigationService.navigateTo(RouteNames.supplierManagement);
               },
             ),
             const Divider(height: 1, color: Color(0xFFEEEEEE)),
             _buildDrawerItem(
               title: 'Purchase Order',
               onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const PurchaseOrderScreen()),
-                );
+                NavigationService.goBack();
+                NavigationService.navigateTo(RouteNames.purchaseOrder);
               },
             ),
             const Divider(height: 1, color: Color(0xFFEEEEEE)),
             _buildDrawerItem(
               title: 'Inventory',
               onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const InventoryScreen()),
-                );
+                NavigationService.goBack();
+                NavigationService.navigateTo(RouteNames.inventory);
               },
             ),
             const Divider(height: 1, color: Color(0xFFEEEEEE)),

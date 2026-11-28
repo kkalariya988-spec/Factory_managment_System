@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'add_material_screen.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 import 'materials_menu_drawer.dart';
 
 class MaterialsScreen extends StatelessWidget {
@@ -146,10 +147,7 @@ class MaterialsScreen extends StatelessWidget {
               height: 52,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const AddMaterialScreen()),
-                  );
+                  NavigationService.navigateTo(RouteNames.addMaterial);
                 },
                 icon: const Icon(Icons.add, color: Colors.white, size: 20),
                 label: Text(

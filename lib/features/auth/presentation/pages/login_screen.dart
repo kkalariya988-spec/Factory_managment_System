@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'create_account_screen.dart';
-import 'employee_id_login_screen.dart';
-import 'forgot_password_screen.dart';
-import 'package:factory_monitering/features/dashboard/presentation/pages/main_layout.dart';
+import 'package:factory_monitering/app/router/route_names.dart';
+import 'package:factory_monitering/core/services/navigation_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -160,10 +158,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => const ForgotPasswordScreen()),
-                      );
+                      NavigationService.navigateTo(RouteNames.forgotPassword);
                     },
                     child: Text(
                       'Forgot Password?',
@@ -184,10 +179,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => const MainLayout()),
-                    );
+                    NavigationService.replaceWith(RouteNames.mainLayout);
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF2563EB),
@@ -214,10 +206,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 height: 52,
                 child: OutlinedButton.icon(
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const EmployeeIdLoginScreen()),
-                    );
+                    NavigationService.navigateTo(RouteNames.employeeLogin);
                   },
                   icon: const Icon(Icons.person_outline, color: Colors.black),
                   label: Text(
@@ -241,10 +230,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Center(
                 child: GestureDetector(
                   onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const CreateAccountScreen()),
-                    );
+                    NavigationService.navigateTo(RouteNames.createAccount);
                   },
                   child: RichText(
                     text: TextSpan(
