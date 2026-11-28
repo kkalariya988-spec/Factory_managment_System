@@ -1,3 +1,4 @@
+import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -41,7 +42,7 @@ class AlertsScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search, color: Color(0xFF2563EB)),
+            icon: const Icon(Icons.search, color: AppColors.primary),
             onPressed: () {},
           ),
           const SizedBox(width: 8),
@@ -137,20 +138,20 @@ class AlertsScreen extends StatelessWidget {
                     height: 52,
                     child: OutlinedButton.icon(
                       onPressed: () {},
-                      icon: const Icon(Icons.check_box_outlined, color: Color(0xFF2563EB)),
+                      icon: const Icon(Icons.check_box_outlined, color: AppColors.primary),
                       label: Text(
                         'Mark All Read',
                         style: GoogleFonts.inter(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: const Color(0xFF2563EB),
+                          color: AppColors.primary,
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(24),
                         ),
-                        side: const BorderSide(color: Color(0xFF2563EB)),
+                        side: const BorderSide(color: AppColors.primary),
                       ),
                     ),
                   ),
@@ -192,9 +193,9 @@ class AlertsScreen extends StatelessWidget {
       margin: const EdgeInsets.only(right: 8),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFF2563EB) : Colors.white,
+        color: isSelected ? AppColors.primary : Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: isSelected ? const Color(0xFF2563EB) : Colors.grey[300]!),
+        border: Border.all(color: isSelected ? AppColors.primary : Colors.grey[300]!),
       ),
       child: Row(
         children: [

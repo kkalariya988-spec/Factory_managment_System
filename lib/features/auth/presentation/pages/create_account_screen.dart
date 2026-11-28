@@ -1,3 +1,4 @@
+import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:factory_monitering/app/router/route_names.dart';
@@ -42,7 +43,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 style: GoogleFonts.inter(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF2563EB),
+                  color: AppColors.primary,
                   height: 1.2,
                 ),
               ),
@@ -130,12 +131,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                           TextSpan(text: 'I agree to the '),
                           TextSpan(
                             text: 'Terms & Conditions',
-                            style: TextStyle(color: Color(0xFF2563EB)),
+                            style: TextStyle(color: AppColors.primary),
                           ),
                           TextSpan(text: ' and '),
                           TextSpan(
                             text: 'Privacy Policy',
-                            style: TextStyle(color: Color(0xFF2563EB)),
+                            style: TextStyle(color: AppColors.primary),
                           ),
                         ],
                       ),
@@ -154,7 +155,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     NavigationService.replaceWith(RouteNames.mainLayout);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -189,7 +190,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                         TextSpan(text: 'Already have an account ? '),
                         TextSpan(
                           text: 'Sign In',
-                          style: TextStyle(color: Color(0xFF2563EB)),
+                          style: TextStyle(color: AppColors.primary),
                         ),
                       ],
                     ),
@@ -203,7 +204,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.check_circle_outline, color: Color(0xFF2563EB), size: 16),
+                    const Icon(Icons.check_circle_outline, color: AppColors.primary, size: 16),
                     const SizedBox(width: 6),
                     Text(
                       'version 1.0.0',

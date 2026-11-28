@@ -1,3 +1,4 @@
+import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -34,7 +35,7 @@ class SuccessScreen extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xFF2563EB),
+                        color: AppColors.primary,
                         height: 1.2,
                       ),
                     ),
@@ -100,7 +101,7 @@ class SuccessScreen extends StatelessWidget {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),

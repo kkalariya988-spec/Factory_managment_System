@@ -12,7 +12,7 @@ class AppTheme {
       fontFamily: AppTypography.primaryFont,
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
-        secondary: AppColors.headingGreen,
+        secondary: AppColors.secondary,
         surface: AppColors.surface,
         error: AppColors.error,
         onPrimary: Colors.white,
@@ -25,7 +25,7 @@ class AppTheme {
         backgroundColor: AppColors.surface,
         elevation: 0,
         scrolledUnderElevation: 0.5,
-        centerTitle: false,
+        centerTitle: true,
         iconTheme: IconThemeData(color: AppColors.textPrimary),
         titleTextStyle: AppTypography.headlineMedium,
       ),
@@ -41,7 +41,7 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.headingGreen,
+          foregroundColor: AppColors.primary,
           side: const BorderSide(color: AppColors.border),
           shape: const RoundedRectangleBorder(borderRadius: AppRadius.borderMd),
           textStyle: AppTypography.labelLarge,

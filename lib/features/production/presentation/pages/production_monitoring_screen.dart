@@ -1,3 +1,4 @@
+import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -34,7 +35,7 @@ class ProductionMonitoringScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search, color: Color(0xFF2563EB)),
+            icon: const Icon(Icons.search, color: AppColors.primary),
             onPressed: () {},
           ),
           const SizedBox(width: 8),
@@ -89,7 +90,7 @@ class ProductionMonitoringScreen extends StatelessWidget {
                             ),
                             Text(
                               '73%',
-                              style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.bold, color: const Color(0xFF2563EB)),
+                              style: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.bold, color: AppColors.primary),
                             ),
                           ],
                         ),
@@ -99,7 +100,7 @@ class ProductionMonitoringScreen extends StatelessWidget {
                           child: LinearProgressIndicator(
                             value: 0.73,
                             backgroundColor: const Color(0xFFDBEAFE),
-                            valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
+                            valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
                             minHeight: 8,
                           ),
                         ),
@@ -212,7 +213,7 @@ class ProductionMonitoringScreen extends StatelessWidget {
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -412,7 +413,7 @@ class ProductionMonitoringScreen extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: progress,
                     backgroundColor: const Color(0xFFDBEAFE),
-                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
+                    valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
                     minHeight: 6,
                   ),
                 ),

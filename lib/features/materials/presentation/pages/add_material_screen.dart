@@ -1,3 +1,4 @@
+import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -156,7 +157,7 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -187,7 +188,7 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: Color(0xFF2563EB)),
+          borderSide: const BorderSide(color: AppColors.primary),
         ),
         suffixIcon: Icon(icon, color: Colors.grey[400]),
       ),
@@ -222,7 +223,7 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Color(0xFF2563EB)),
+              borderSide: const BorderSide(color: AppColors.primary),
             ),
             suffixIcon: Padding(
               padding: const EdgeInsets.only(right: 12.0),
@@ -271,7 +272,7 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Color(0xFF2563EB)),
+              borderSide: const BorderSide(color: AppColors.primary),
             ),
           ),
         ),
@@ -308,7 +309,7 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Color(0xFF2563EB)),
+              borderSide: const BorderSide(color: AppColors.primary),
             ),
             suffixIcon: Column(
               mainAxisAlignment: MainAxisAlignment.end,
@@ -334,7 +335,7 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF2563EB) : Colors.transparent,
+          color: isSelected ? AppColors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(7), // slightly less than 8 to fit inside border
         ),
         alignment: Alignment.center,

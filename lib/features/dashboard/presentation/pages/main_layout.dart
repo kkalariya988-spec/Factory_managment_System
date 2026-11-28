@@ -1,3 +1,4 @@
+import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'dashboard_screen.dart';
 import 'package:factory_monitering/features/machines/presentation/pages/machines_screen.dart';
@@ -41,7 +42,7 @@ class _MainLayoutState extends State<MainLayout> {
           },
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
-          selectedItemColor: const Color(0xFF2563EB),
+          selectedItemColor: AppColors.primary,
           unselectedItemColor: const Color(0xFF64748B),
           selectedFontSize: 12,
           unselectedFontSize: 12,

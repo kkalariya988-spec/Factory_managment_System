@@ -1,3 +1,4 @@
+import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:factory_monitering/app/router/route_names.dart';
@@ -59,7 +60,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                 style: GoogleFonts.inter(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF2563EB),
+                  color: AppColors.primary,
                   height: 1.2,
                 ),
               ),
@@ -116,7 +117,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Color(0xFF2563EB), width: 2),
+                          borderSide: const BorderSide(color: AppColors.primary, width: 2),
                         ),
                       ),
                       onChanged: (value) => _nextField(value, index),
@@ -141,7 +142,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     Text(
                       'Resend OTP (00:28)',
                       style: GoogleFonts.inter(
-                        color: const Color(0xFF2563EB),
+                        color: AppColors.primary,
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
                       ),
@@ -169,7 +170,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -183,11 +184,11 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
               Center(
                 child: TextButton.icon(
                   onPressed: () => Navigator.of(context).popUntil((route) => route.isFirst),
-                  icon: const Icon(Icons.arrow_back, color: Color(0xFF2563EB), size: 16),
+                  icon: const Icon(Icons.arrow_back, color: AppColors.primary, size: 16),
                   label: Text(
                     'Back to login',
                     style: GoogleFonts.inter(
-                      color: const Color(0xFF2563EB),
+                      color: AppColors.primary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

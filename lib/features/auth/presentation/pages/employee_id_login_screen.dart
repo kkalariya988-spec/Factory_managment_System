@@ -1,3 +1,4 @@
+import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:factory_monitering/app/router/route_names.dart';
@@ -47,7 +48,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
                 style: GoogleFonts.inter(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF2563EB), // Primary Blue
+                  color: AppColors.primary, // Primary Blue
                   height: 1.2,
                 ),
               ),
@@ -166,7 +167,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
                     child: Text(
                       'Forgot Password?',
                       style: GoogleFonts.inter(
-                        color: const Color(0xFF2563EB),
+                        color: AppColors.primary,
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
@@ -185,7 +186,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
                     NavigationService.replaceWith(RouteNames.mainLayout);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -209,7 +210,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.check_circle_outline, color: Color(0xFF2563EB), size: 16),
+                    const Icon(Icons.check_circle_outline, color: AppColors.primary, size: 16),
                     const SizedBox(width: 6),
                     Text(
                       'version 1.0.0',

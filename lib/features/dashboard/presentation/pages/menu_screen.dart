@@ -1,3 +1,4 @@
+import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:factory_monitering/app/router/route_names.dart';
@@ -181,7 +182,7 @@ class _MenuScreenState extends State<MenuScreen> {
         ),
         child: Row(
           children: [
-            Icon(icon, size: 20, color: const Color(0xFF2563EB)),
+            Icon(icon, size: 20, color: AppColors.primary),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -222,7 +223,7 @@ class _MenuScreenState extends State<MenuScreen> {
               width: 4,
               height: 4,
               decoration: const BoxDecoration(
-                color: Color(0xFF2563EB),
+                color: AppColors.primary,
                 shape: BoxShape.circle,
               ),
             ),

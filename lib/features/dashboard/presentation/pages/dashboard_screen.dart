@@ -1,3 +1,4 @@
+import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:factory_monitering/app/router/route_names.dart';
@@ -85,7 +86,7 @@ class DashboardScreen extends StatelessWidget {
                   color: Colors.black,
                 ),
               ),
-              const Icon(Icons.show_chart, color: Color(0xFF2563EB), size: 20),
+              const Icon(Icons.show_chart, color: AppColors.primary, size: 20),
             ],
           ),
           const SizedBox(height: 16),
@@ -167,7 +168,7 @@ class DashboardScreen extends StatelessWidget {
                 style: GoogleFonts.inter(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
-                  color: const Color(0xFF2563EB),
+                  color: AppColors.primary,
                 ),
               ),
             ],
@@ -178,7 +179,7 @@ class DashboardScreen extends StatelessWidget {
             child: LinearProgressIndicator(
               value: 0.78,
               backgroundColor: Colors.grey[200],
-              valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
+              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
               minHeight: 8,
             ),
           ),
