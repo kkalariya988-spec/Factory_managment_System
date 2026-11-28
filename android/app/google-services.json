@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "482229438111",
+    "project_id": "factory-monitoring-syste-a76fe",
+    "storage_bucket": "factory-monitoring-syste-a76fe.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:482229438111:android:5b60398b268cdfc1ef84aa",
+        "android_client_info": {
+          "package_name": "com.example.factory_monitering"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbuCfmnURZU1L_mWoS8fmVm3pesXdvduQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
