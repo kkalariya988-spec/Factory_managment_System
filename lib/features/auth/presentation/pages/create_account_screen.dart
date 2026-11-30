@@ -58,7 +58,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
   Future<void> _handleCreateAccount() async {
     final name = _nameController.text.trim();
+    final employeeId = _employeeIdController.text.trim();
     final email = _emailController.text.trim();
+    final phone = _phoneController.text.trim();
     final password = _passwordController.text;
     final confirmPassword = _confirmPasswordController.text;
 
