@@ -114,6 +114,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         password: password,
         department: _selectedDepartment ?? 'Manufacturing',
         role: _selectedRole ?? 'Operator',
+        employeeId: employeeId.isNotEmpty ? employeeId : null,
+        phone: phone.isNotEmpty ? phone : null,
       );
 
       if (mounted) {

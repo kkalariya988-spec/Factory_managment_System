@@ -54,9 +54,9 @@ class ProductionMonitoringScreen extends StatelessWidget {
                     crossAxisCount: 2,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 1.3,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 1.15,
                     children: [
                       _buildStatCard('08', 'Production Lines', Icons.factory_outlined, const Color(0xFFEFF6FF), const Color(0xFF3B82F6), false),
                       _buildStatCard('BATCH-2026', 'Current Batch', Icons.inventory_2_outlined, const Color(0xFFF0FDF4), const Color(0xFF22C55E), false),
@@ -247,32 +247,39 @@ class ProductionMonitoringScreen extends StatelessWidget {
             ),
             child: Icon(icon, color: iconColor, size: 20),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    value,
-                    style: GoogleFonts.inter(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black),
-                  ),
-                  if (hasUnits)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 2, left: 2),
+          Flexible(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Flexible(
                       child: Text(
-                        'Units',
-                        style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.black),
+                        value,
+                        style: GoogleFonts.inter(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black),
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                ],
-              ),
-              const SizedBox(height: 2),
-              Text(
-                title,
-                style: GoogleFonts.inter(fontSize: 11, color: Colors.grey[500], fontWeight: FontWeight.w500),
-              ),
-            ],
+                    if (hasUnits)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 2, left: 2),
+                        child: Text(
+                          'Units',
+                          style: GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.black),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  title,
+                  style: GoogleFonts.inter(fontSize: 11, color: Colors.grey[500], fontWeight: FontWeight.w500),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
           ),
         ],
       ),

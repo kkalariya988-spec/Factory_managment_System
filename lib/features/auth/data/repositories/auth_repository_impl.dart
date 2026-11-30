@@ -29,6 +29,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required String password,
     required String department,
     required String role,
+    String? employeeId,
+    String? phone,
   }) async {
     final user = await remoteDataSource.createAccount(
       name: name,
@@ -36,6 +38,8 @@ class AuthRepositoryImpl implements AuthRepository {
       password: password,
       department: department,
       role: role,
+      employeeId: employeeId,
+      phone: phone,
     );
     _currentUser = user;
     return user;

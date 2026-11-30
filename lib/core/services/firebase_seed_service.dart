@@ -247,6 +247,7 @@ class FirebaseSeedService {
           'name': 'Khush Dobariya',
           'email': 'khushdobariya003@gmail.com',
           'role': 'Factory Admin / Plant Manager',
+          'employeeId': 'EMP-1001',
           'employee_id': 'EMP-1001',
           'department': 'Plant Operations',
           'phone': '+91 9876543210',
@@ -257,6 +258,7 @@ class FirebaseSeedService {
           'name': 'Rajesh Sharma',
           'email': 'rajesh.sharma@factory.local',
           'role': 'CNC Operator',
+          'employeeId': 'EMP-2045',
           'employee_id': 'EMP-2045',
           'department': 'Machining Line A',
           'phone': '+91 9876543211',
@@ -278,8 +280,8 @@ class FirebaseSeedService {
       await batch.commit();
       debugPrint('Successfully seeded Firestore database with factory monitoring test data!');
     } catch (e, stack) {
-      debugPrint('Error seeding Firebase database: $e\n$stack');
-      rethrow;
+      debugPrint('Warning: Seeding Firebase database skipped/failed: $e\n$stack');
+      // Do not rethrow so application startup does not halt or show black screen
     }
   }
 }

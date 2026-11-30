@@ -66,7 +66,7 @@ class MachineRemoteDataSourceImpl implements MachineRemoteDataSource {
         data['id'] = data['id'] ?? doc.id;
         return MachineModel.fromJson(data);
       }).toList();
-    });
+    }).handleError((_) => _fallbackMachines);
   }
 
   @override

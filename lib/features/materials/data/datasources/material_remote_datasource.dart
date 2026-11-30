@@ -59,7 +59,7 @@ class MaterialRemoteDataSourceImpl implements MaterialRemoteDataSource {
         data['id'] = data['id'] ?? doc.id;
         return MaterialModel.fromJson(data);
       }).toList();
-    });
+    }).handleError((_) => _fallbackMaterials);
   }
 
   @override

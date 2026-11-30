@@ -5,6 +5,7 @@ class User {
   final String role;
   final String? employeeId;
   final String? department;
+  final String? phone;
 
   const User({
     required this.id,
@@ -13,5 +14,6 @@ class User {
     required this.role,
     this.employeeId,
     this.department,
+    this.phone,
   });
 }

@@ -9,6 +9,8 @@ abstract class AuthRepository {
     required String password,
     required String department,
     required String role,
+    String? employeeId,
+    String? phone,
   });
   Future<void> sendOtp(String email);
   Future<bool> verifyOtp(String email, String otp);

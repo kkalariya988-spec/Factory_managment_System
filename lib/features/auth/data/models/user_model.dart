@@ -8,16 +8,18 @@ class UserModel extends User {
     required super.role,
     super.employeeId,
     super.department,
+    super.phone,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      email: json['email'] as String,
-      role: json['role'] as String,
-      employeeId: json['employee_id'] as String?,
-      department: json['department'] as String?,
+      id: (json['id'] ?? '') as String,
+      name: (json['name'] ?? json['displayName'] ?? '') as String,
+      email: (json['email'] ?? '') as String,
+      role: (json['role'] ?? 'Operator') as String,
+      employeeId: (json['employeeId'] ?? json['employee_id']) as String?,
+      department: (json['department'] ?? 'Manufacturing') as String?,
+      phone: (json['phone'] ?? json['phoneNumber']) as String?,
     );
   }
 
@@ -28,7 +30,9 @@ class UserModel extends User {
       'email': email,
       'role': role,
       'employee_id': employeeId,
+      'employeeId': employeeId,
       'department': department,
+      'phone': phone,
     };
   }
 }

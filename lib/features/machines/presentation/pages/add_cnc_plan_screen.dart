@@ -8,7 +8,52 @@ class AddCncPlanScreen extends StatefulWidget {
 }
 
 class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
+  final _machineController = TextEditingController(text: 'CNC Milling machine 02');
+  final _jobController = TextEditingController(text: 'Flange Plate 120mm');
+  final _dateController = TextEditingController(text: '30 / 11 / 2026');
+  final _timeController = TextEditingController(text: '14 : 00');
+  final _operationController = TextEditingController(text: 'Rough cut & Face milling');
+  final _durationController = TextEditingController(text: '3h 15m');
+  final _targetQtyController = TextEditingController(text: '50');
+  final _operatorController = TextEditingController(text: 'Kishore Dave');
+  final _notesController = TextEditingController();
+
   String _selectedPriority = 'Medium';
+
+  @override
+  void dispose() {
+    _machineController.dispose();
+    _jobController.dispose();
+    _dateController.dispose();
+    _timeController.dispose();
+    _operationController.dispose();
+    _durationController.dispose();
+    _targetQtyController.dispose();
+    _operatorController.dispose();
+    _notesController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (_jobController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter job / part name')),
+      );
+      return;
+    }
+
+    Navigator.pop(context, {
+      'machine': _machineController.text.trim(),
+      'job': _jobController.text.trim(),
+      'date': _dateController.text.trim(),
+      'time': _timeController.text.trim(),
+      'operation': _operationController.text.trim(),
+      'duration': _durationController.text.trim(),
+      'quantity': _targetQtyController.text.trim(),
+      'operator': _operatorController.text.trim(),
+      'priority': _selectedPriority,
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,16 +64,14 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, color: Colors.black),
-          onPressed: () {
-            Navigator.pop(context);
-          },
+          onPressed: () => Navigator.pop(context),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: const [
             Text(
               'Add New CNC Plan',
-              style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 20),
+              style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 18),
             ),
             Text(
               'Plan and schedule CNC operations',
@@ -39,7 +82,7 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.save_outlined, color: Colors.black),
-            onPressed: () {},
+            onPressed: _submit,
           )
         ],
       ),
@@ -49,13 +92,13 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildLabel('Machine Name :'),
-            _buildTextField(hint: 'Enter machine name', icon: Icons.precision_manufacturing, iconColor: Colors.blue),
+            _buildTextField(controller: _machineController, hint: 'Enter machine name', icon: Icons.precision_manufacturing, iconColor: Colors.blue),
             const SizedBox(height: 16),
-            
+
             _buildLabel('Job / Part :'),
-            _buildTextField(hint: 'Job or Part', icon: Icons.inventory_2, iconColor: Colors.green),
+            _buildTextField(controller: _jobController, hint: 'Job or Part', icon: Icons.inventory_2, iconColor: Colors.green),
             const SizedBox(height: 16),
-            
+
             Row(
               children: [
                 Expanded(
@@ -63,7 +106,7 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildLabel('Plan Date :'),
-                      _buildTextField(hint: 'DD / MM / YYYY', icon: Icons.calendar_today, iconColor: Colors.purple),
+                      _buildTextField(controller: _dateController, hint: 'DD / MM / YYYY', icon: Icons.calendar_today, iconColor: Colors.purple),
                     ],
                   ),
                 ),
@@ -73,23 +116,24 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildLabel('Planned Start Time :'),
-                      _buildTextField(hint: '00 : 00', icon: Icons.access_time, iconColor: Colors.orange),
+                      _buildTextField(controller: _timeController, hint: '00 : 00', icon: Icons.access_time, iconColor: Colors.orange),
                     ],
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            
+
             _buildLabel('Operation / Task :'),
             _buildTextField(
+              controller: _operationController,
               hint: 'Enter operation or task details',
               icon: Icons.notes,
               iconColor: Colors.amber,
-              maxLines: 4,
+              maxLines: 3,
             ),
             const SizedBox(height: 16),
-            
+
             Row(
               children: [
                 Expanded(
@@ -97,7 +141,7 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildLabel('Planned Duration :'),
-                      _buildTextField(hint: 'e.g.2h 30m', icon: Icons.timer, iconColor: Colors.blue, suffix: 'hr'),
+                      _buildTextField(controller: _durationController, hint: 'e.g. 2h 30m', icon: Icons.timer, iconColor: Colors.blue, suffix: 'hr'),
                     ],
                   ),
                 ),
@@ -107,27 +151,28 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildLabel('Target Quantity :'),
-                      _buildTextField(hint: 'Enter quantity', icon: Icons.track_changes, iconColor: Colors.green, suffix: 'pcs'),
+                      _buildTextField(controller: _targetQtyController, hint: 'Enter quantity', icon: Icons.track_changes, iconColor: Colors.green, suffix: 'pcs'),
                     ],
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            
+
             _buildLabel('Assigned To (Operator) :'),
-            _buildTextField(hint: 'Operator Name', icon: Icons.assignment_ind, iconColor: Colors.redAccent),
+            _buildTextField(controller: _operatorController, hint: 'Operator Name', icon: Icons.assignment_ind, iconColor: Colors.redAccent),
             const SizedBox(height: 16),
-            
+
             _buildLabel('Notes (Optional) :'),
             _buildTextField(
+              controller: _notesController,
               hint: 'Enter notes',
-              icon: Icons.person_outline,
+              icon: Icons.notes,
               iconColor: Colors.greenAccent,
-              maxLines: 3,
+              maxLines: 2,
             ),
             const SizedBox(height: 16),
-            
+
             _buildLabel('Priority', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 8),
             Row(
@@ -139,14 +184,12 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
                 _buildPriorityButton('High'),
               ],
             ),
-            
+
             const SizedBox(height: 32),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
+                onPressed: _submit,
                 icon: const Icon(Icons.add, color: Colors.white),
                 label: const Text('Save Plan', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
                 style: ElevatedButton.styleFrom(
@@ -158,7 +201,6 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 24),
           ],
         ),
       ),
@@ -170,40 +212,34 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
       padding: const EdgeInsets.only(bottom: 8.0),
       child: Text(
         text,
-        style: style ?? const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+        style: style ?? const TextStyle(fontWeight: FontWeight.w500, color: Colors.black87),
       ),
     );
   }
 
   Widget _buildTextField({
+    required TextEditingController controller,
     required String hint,
     required IconData icon,
     required Color iconColor,
-    int maxLines = 1,
     String? suffix,
+    int maxLines = 1,
   }) {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(12),
-        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         crossAxisAlignment: maxLines > 1 ? CrossAxisAlignment.start : CrossAxisAlignment.center,
         children: [
           Padding(
-            padding: const EdgeInsets.all(12.0),
-            child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: iconColor.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(icon, color: iconColor, size: 20),
-            ),
+            padding: EdgeInsets.only(left: 12.0, right: 8.0, top: maxLines > 1 ? 12.0 : 0.0),
+            child: Icon(icon, color: iconColor, size: 20),
           ),
           Expanded(
             child: TextField(
+              controller: controller,
               maxLines: maxLines,
               decoration: InputDecoration(
                 hintText: hint,
@@ -231,8 +267,6 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
     } else {
       switch (priority) {
         case 'Low':
-          textColor = Colors.blue;
-          break;
         case 'Medium':
           textColor = Colors.blue;
           break;
@@ -243,7 +277,7 @@ class _AddCncPlanScreenState extends State<AddCncPlanScreen> {
           textColor = Colors.black;
       }
     }
-    
+
     return Expanded(
       child: GestureDetector(
         onTap: () {

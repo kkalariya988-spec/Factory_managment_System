@@ -10,7 +10,45 @@ class AddMaterialScreen extends StatefulWidget {
 }
 
 class _AddMaterialScreenState extends State<AddMaterialScreen> {
+  final _nameController = TextEditingController(text: 'Brass Hexagonal Rod 20mm');
+  final _skuController = TextEditingController(text: 'SKU-500210');
+  final _quantityController = TextEditingController(text: '250');
+  final _minStockController = TextEditingController(text: '50');
+  final _unitController = TextEditingController(text: 'kg');
+  final _descController = TextEditingController();
+
+  String _selectedCategory = 'Metal';
   String _selectedStatus = 'Available';
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _skuController.dispose();
+    _quantityController.dispose();
+    _minStockController.dispose();
+    _unitController.dispose();
+    _descController.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    if (_nameController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter material name')),
+      );
+      return;
+    }
+
+    Navigator.pop(context, {
+      'name': _nameController.text.trim(),
+      'sku': _skuController.text.trim(),
+      'category': _selectedCategory,
+      'quantity': _quantityController.text.trim(),
+      'minStock': _minStockController.text.trim(),
+      'unit': _unitController.text.trim(),
+      'status': _selectedStatus,
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,13 +81,6 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
             ),
           ],
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.category_outlined, color: Colors.black),
-            onPressed: () {},
-          ),
-          const SizedBox(width: 8),
-        ],
       ),
       body: SafeArea(
         child: Column(
@@ -60,61 +91,73 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Material Information Section
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFC4D7FF),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Icon(Icons.apps, color: Color(0xFF1E3A8A), size: 20),
-                        ),
-                        const SizedBox(width: 12),
-                        Text(
-                          'Material Information',
-                          style: GoogleFonts.inter(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFF1E293B),
-                          ),
-                        ),
-                      ],
+                    _buildLabel('Material Name'),
+                    const SizedBox(height: 8),
+                    _buildTextField(_nameController, 'e.g., Cold Rolled Steel Sheet'),
+                    const SizedBox(height: 16),
+
+                    _buildLabel('SKU / Code'),
+                    const SizedBox(height: 8),
+                    _buildTextField(_skuController, 'e.g., SKU-100234'),
+                    const SizedBox(height: 16),
+
+                    _buildLabel('Category'),
+                    const SizedBox(height: 8),
+                    DropdownButtonFormField<String>(
+                      value: _selectedCategory,
+                      items: ['Metal', 'Plastic', 'Chemical', 'Packaging', 'Raw Material']
+                          .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                          .toList(),
+                      onChanged: (val) {
+                        if (val != null) setState(() => _selectedCategory = val);
+                      },
+                      decoration: _inputDecoration('Select Category'),
                     ),
                     const SizedBox(height: 16),
-                    _buildTextField('Material name', Icons.inventory_2_outlined),
-                    const SizedBox(height: 12),
-                    _buildTextField('Material ID', Icons.smart_toy_outlined),
-                    const SizedBox(height: 12),
-                    _buildTextField('Category', Icons.category_outlined),
-                    const SizedBox(height: 16),
+
                     Row(
                       children: [
                         Expanded(
-                          child: _buildLabelAndTextFieldWithSuffix('Current Quantity :', 'Enter quantity', 'kg'),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildLabel('Current Quantity'),
+                              const SizedBox(height: 8),
+                              _buildTextField(_quantityController, 'e.g., 500', isNumber: true),
+                            ],
+                          ),
                         ),
                         const SizedBox(width: 16),
                         Expanded(
-                          child: _buildLabelAndTextFieldWithSuffix('Minimum Stock :', 'Enter minimun stock', 'kg'),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildLabel('Min Stock Threshold'),
+                              const SizedBox(height: 8),
+                              _buildTextField(_minStockController, 'e.g., 100', isNumber: true),
+                            ],
+                          ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 16),
-                    _buildLabelAndTextField('Unit :', 'Enter Unit'),
+
+                    _buildLabel('Unit (kg, L, pcs, m)'),
+                    const SizedBox(height: 8),
+                    _buildTextField(_unitController, 'e.g., kg'),
                     const SizedBox(height: 16),
-                    _buildLabelAndMultilineTextField('Description ( Optional ) :', 'Enter Description'),
+
+                    _buildLabel('Description (Optional)'),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _descController,
+                      maxLines: 3,
+                      decoration: _inputDecoration('Enter notes or supplier details'),
+                    ),
                     const SizedBox(height: 24),
 
                     // Status Section
-                    Text(
-                      'Status :',
-                      style: GoogleFonts.inter(
-                        fontSize: 13,
-                        color: Colors.black87,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
+                    _buildLabel('Status'),
                     const SizedBox(height: 12),
                     Container(
                       decoration: BoxDecoration(
@@ -127,7 +170,7 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
                           Container(width: 1, height: 40, color: Colors.grey[300]),
                           Expanded(child: _buildStatusOption('Low Stock')),
                           Container(width: 1, height: 40, color: Colors.grey[300]),
-                          Expanded(child: _buildStatusOption('Out of stock')),
+                          Expanded(child: _buildStatusOption('Out of Stock')),
                         ],
                       ),
                     ),
@@ -136,20 +179,16 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
                 ),
               ),
             ),
-            
-            // Add Material Button
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
               child: SizedBox(
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
+                  onPressed: _save,
                   icon: const Icon(Icons.add, color: Colors.white, size: 20),
                   label: Text(
-                    'Add Material',
+                    'Save Material',
                     style: GoogleFonts.inter(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -172,160 +211,43 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
     );
   }
 
-  Widget _buildTextField(String hint, IconData icon) {
+  Widget _buildLabel(String text) {
+    return Text(
+      text,
+      style: GoogleFonts.inter(fontSize: 13, color: Colors.black87, fontWeight: FontWeight.w600),
+    );
+  }
+
+  Widget _buildTextField(TextEditingController controller, String hint, {bool isNumber = false}) {
     return TextField(
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: GoogleFonts.inter(color: Colors.grey[400], fontSize: 14, fontWeight: FontWeight.w500),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: Colors.grey[300]!),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: Colors.grey[300]!),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.primary),
-        ),
-        suffixIcon: Icon(icon, color: Colors.grey[400]),
+      controller: controller,
+      keyboardType: isNumber ? TextInputType.number : TextInputType.text,
+      decoration: _inputDecoration(hint),
+    );
+  }
+
+  InputDecoration _inputDecoration(String hint) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: GoogleFonts.inter(color: Colors.grey[400], fontSize: 13),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: Colors.grey[300]!),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: Colors.grey[300]!),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: AppColors.primary),
       ),
     );
   }
 
-  Widget _buildLabelAndTextFieldWithSuffix(String label, String hint, String suffixText) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: GoogleFonts.inter(
-            fontSize: 13,
-            color: Colors.black87,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 8),
-        TextField(
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: GoogleFonts.inter(color: Colors.grey[400], fontSize: 12),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey[300]!),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey[300]!),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: AppColors.primary),
-            ),
-            suffixIcon: Padding(
-              padding: const EdgeInsets.only(right: 12.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    suffixText,
-                    style: GoogleFonts.inter(fontSize: 12, color: Colors.black, fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
-            suffixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildLabelAndTextField(String label, String hint) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: GoogleFonts.inter(
-            fontSize: 13,
-            color: Colors.black87,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 8),
-        TextField(
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: GoogleFonts.inter(color: Colors.grey[400], fontSize: 13),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey[300]!),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey[300]!),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: AppColors.primary),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildLabelAndMultilineTextField(String label, String hint) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: GoogleFonts.inter(
-            fontSize: 13,
-            color: Colors.black87,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 8),
-        TextField(
-          maxLines: 5,
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: GoogleFonts.inter(color: Colors.grey[400], fontSize: 14),
-            contentPadding: const EdgeInsets.all(16),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey[300]!),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey[300]!),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: AppColors.primary),
-            ),
-            suffixIcon: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Icon(Icons.notes, color: Colors.grey[400], size: 20),
-                const SizedBox(height: 8),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildStatusOption(String text) {
-    bool isSelected = _selectedStatus == text;
+    bool isSelected = _selectedStatus.toLowerCase() == text.toLowerCase();
     return InkWell(
       onTap: () {
         setState(() {
@@ -336,14 +258,14 @@ class _AddMaterialScreenState extends State<AddMaterialScreen> {
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.primary : Colors.transparent,
-          borderRadius: BorderRadius.circular(7), // slightly less than 8 to fit inside border
+          borderRadius: BorderRadius.circular(7),
         ),
         alignment: Alignment.center,
         child: Text(
           text,
           style: GoogleFonts.inter(
             color: isSelected ? Colors.white : Colors.black87,
-            fontSize: 13,
+            fontSize: 12,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
           ),
         ),

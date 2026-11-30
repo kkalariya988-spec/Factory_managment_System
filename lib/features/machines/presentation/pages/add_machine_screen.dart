@@ -2,8 +2,48 @@ import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class AddMachineScreen extends StatelessWidget {
+class AddMachineScreen extends StatefulWidget {
   const AddMachineScreen({super.key});
+
+  @override
+  State<AddMachineScreen> createState() => _AddMachineScreenState();
+}
+
+class _AddMachineScreenState extends State<AddMachineScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController(text: 'CNC Lathe Machine 05');
+  final _codeController = TextEditingController(text: 'CNC-L05');
+  final _locationController = TextEditingController(text: 'Production Line 2');
+  final _operatorController = TextEditingController(text: 'Suresh Kumar');
+  String _selectedType = 'CNC Lathe';
+  String _selectedStatus = 'Running';
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _codeController.dispose();
+    _locationController.dispose();
+    _operatorController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (_nameController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter machine name')),
+      );
+      return;
+    }
+
+    Navigator.pop(context, {
+      'name': _nameController.text.trim(),
+      'code': _codeController.text.trim(),
+      'type': _selectedType,
+      'location': _locationController.text.trim(),
+      'operator': _operatorController.text.trim(),
+      'status': _selectedStatus,
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,13 +76,6 @@ class AddMachineScreen extends StatelessWidget {
             ),
           ],
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.workspace_premium_outlined, color: Colors.black),
-            onPressed: () {},
-          ),
-          const SizedBox(width: 8),
-        ],
       ),
       body: SafeArea(
         child: Column(
@@ -50,90 +83,84 @@ class AddMachineScreen extends StatelessWidget {
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(20.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Machine Information Section
-                    _buildSectionHeader(Icons.factory_outlined, 'Machine Information'),
-                    const SizedBox(height: 16),
-                    _buildTextField('Machine name', Icons.factory_outlined),
-                    const SizedBox(height: 12),
-                    _buildTextField('Machine Type', Icons.grid_view_outlined),
-                    const SizedBox(height: 12),
-                    _buildTextField('Machine Model', Icons.view_in_ar_outlined),
-                    const SizedBox(height: 12),
-                    _buildTextField('Brand', Icons.business_outlined),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildLabelAndTextField('Purchase Date :', 'DD/MM/YYYY'),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: _buildLabelAndTextField('Warranty period :', 'e.g 12 months'),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-
-                    // Location Section
-                    _buildSectionHeader(Icons.location_on, 'Location'),
-                    const SizedBox(height: 16),
-                    _buildTextField('Production Line / Unit', Icons.door_front_door_outlined),
-                    const SizedBox(height: 12),
-                    _buildTextField('Area', Icons.location_on_outlined),
-                    const SizedBox(height: 24),
-
-                    // Notes Section
-                    _buildSectionHeader(Icons.note_add_outlined, 'Notes ( Optional )'),
-                    const SizedBox(height: 16),
-                    TextField(
-                      maxLines: 4,
-                      decoration: InputDecoration(
-                        hintText: 'Enter any notes....',
-                        hintStyle: GoogleFonts.inter(color: Colors.grey[400], fontSize: 14),
-                        contentPadding: const EdgeInsets.all(16),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(color: Colors.grey[300]!),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(color: Colors.grey[300]!),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: const BorderSide(color: AppColors.primary),
-                        ),
-                        suffixIcon: Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Icon(Icons.notes, color: Colors.grey[400], size: 20),
-                            const SizedBox(height: 8),
-                          ],
-                        ),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildSectionHeader(Icons.info_outline, 'Machine Identification'),
+                      const SizedBox(height: 16),
+                      _buildLabel('Machine Name'),
+                      const SizedBox(height: 8),
+                      TextFormField(
+                        controller: _nameController,
+                        decoration: _inputDecoration('e.g., CNC Milling Unit 01'),
                       ),
-                    ),
-                    const SizedBox(height: 30),
-                  ],
+                      const SizedBox(height: 16),
+                      _buildLabel('Machine Code / ID'),
+                      const SizedBox(height: 8),
+                      TextFormField(
+                        controller: _codeController,
+                        decoration: _inputDecoration('e.g., CNC-M01'),
+                      ),
+                      const SizedBox(height: 24),
+                      _buildSectionHeader(Icons.settings_outlined, 'Operational Parameters'),
+                      const SizedBox(height: 16),
+                      _buildLabel('Machine Type'),
+                      const SizedBox(height: 8),
+                      DropdownButtonFormField<String>(
+                        value: _selectedType,
+                        items: ['CNC Milling', 'CNC Lathe', 'Drill Press', 'Laser Cutting', 'Hydraulic Press']
+                            .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                            .toList(),
+                        onChanged: (val) {
+                          if (val != null) setState(() => _selectedType = val);
+                        },
+                        decoration: _inputDecoration('Select Type'),
+                      ),
+                      const SizedBox(height: 16),
+                      _buildLabel('Initial Status'),
+                      const SizedBox(height: 8),
+                      DropdownButtonFormField<String>(
+                        value: _selectedStatus,
+                        items: ['Running', 'Idle', 'Stop']
+                            .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                            .toList(),
+                        onChanged: (val) {
+                          if (val != null) setState(() => _selectedStatus = val);
+                        },
+                        decoration: _inputDecoration('Select Status'),
+                      ),
+                      const SizedBox(height: 16),
+                      _buildLabel('Plant Location'),
+                      const SizedBox(height: 8),
+                      TextFormField(
+                        controller: _locationController,
+                        decoration: _inputDecoration('e.g., Production Line 1 - Bay B'),
+                      ),
+                      const SizedBox(height: 16),
+                      _buildLabel('Assigned Operator'),
+                      const SizedBox(height: 8),
+                      TextFormField(
+                        controller: _operatorController,
+                        decoration: _inputDecoration('e.g., Rajesh Sharma'),
+                      ),
+                      const SizedBox(height: 32),
+                    ],
+                  ),
                 ),
               ),
             ),
-            
-            // Add Machine Button
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
               child: SizedBox(
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.pop(context); // just pop back for now
-                  },
+                  onPressed: _submit,
                   icon: const Icon(Icons.add, color: Colors.white, size: 20),
                   label: Text(
-                    'Add Machine',
+                    'Save Machine',
                     style: GoogleFonts.inter(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -156,6 +183,33 @@ class AddMachineScreen extends StatelessWidget {
     );
   }
 
+  InputDecoration _inputDecoration(String hint) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: GoogleFonts.inter(color: Colors.grey[400], fontSize: 14),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: Colors.grey[300]!),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide(color: Colors.grey[300]!),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: const BorderSide(color: AppColors.primary),
+      ),
+    );
+  }
+
+  Widget _buildLabel(String text) {
+    return Text(
+      text,
+      style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.black87),
+    );
+  }
+
   Widget _buildSectionHeader(IconData icon, String title) {
     return Row(
       children: [
@@ -174,65 +228,6 @@ class AddMachineScreen extends StatelessWidget {
             fontSize: 16,
             fontWeight: FontWeight.bold,
             color: const Color(0xFF1E293B),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildTextField(String hint, IconData icon) {
-    return TextField(
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: GoogleFonts.inter(color: Colors.grey[500], fontSize: 14, fontWeight: FontWeight.w500),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: Colors.grey[300]!),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: Colors.grey[300]!),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: AppColors.primary),
-        ),
-        suffixIcon: Icon(icon, color: Colors.grey[400]),
-      ),
-    );
-  }
-
-  Widget _buildLabelAndTextField(String label, String hint) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: GoogleFonts.inter(
-            fontSize: 13,
-            color: Colors.black87,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 8),
-        TextField(
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: GoogleFonts.inter(color: Colors.grey[400], fontSize: 13),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey[300]!),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide(color: Colors.grey[300]!),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: AppColors.primary),
-            ),
           ),
         ),
       ],

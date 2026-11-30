@@ -97,9 +97,9 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               crossAxisCount: 2,
-              crossAxisSpacing: 16,
-              mainAxisSpacing: 16,
-              childAspectRatio: 1.3,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 1.15,
               children: [
                 _buildStatCard('48', 'Total users', Colors.blue, Icons.group),
                 _buildStatCard('42', 'Active Users', Colors.green, Icons.check_circle),
@@ -294,9 +294,17 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
             ),
             child: Icon(icon, color: color, size: 20),
           ),
-          const SizedBox(height: 8),
-          Text(count, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-          Text(label, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+          Flexible(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(count, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18), overflow: TextOverflow.ellipsis),
+                const SizedBox(height: 2),
+                Text(label, style: const TextStyle(color: Colors.grey, fontSize: 11), overflow: TextOverflow.ellipsis),
+              ],
+            ),
+          ),
         ],
       ),
     );
