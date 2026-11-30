@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:factory_monitering/app/router/route_names.dart';
 import 'package:factory_monitering/core/services/navigation_service.dart';
+import '../../data/datasources/auth_remote_datasource.dart';
+import '../../data/repositories/auth_repository_impl.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   const CreateAccountScreen({super.key});
@@ -12,11 +14,126 @@ class CreateAccountScreen extends StatefulWidget {
 }
 
 class _CreateAccountScreenState extends State<CreateAccountScreen> {
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _employeeIdController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
+
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
   bool _agreeTerms = false;
+  bool _isLoading = false;
+
   String? _selectedDepartment;
   String? _selectedRole;
+
+  final List<String> _departments = [
+    'Manufacturing',
+    'Assembly',
+    'Quality Control',
+    'Maintenance',
+    'Logistics',
+  ];
+
+  final List<String> _roles = [
+    'Production Supervisor',
+    'Operator',
+    'Quality Inspector',
+    'Manager',
+    'Technician',
+  ];
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _employeeIdController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _handleCreateAccount() async {
+    final name = _nameController.text.trim();
+    final email = _emailController.text.trim();
+    final password = _passwordController.text;
+    final confirmPassword = _confirmPasswordController.text;
+
+    if (name.isEmpty || email.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please fill in all required fields (Name, Email, Password).'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    if (password != confirmPassword) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Passwords do not match.'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    if (password.length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Password must be at least 6 characters.'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    if (!_agreeTerms) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please accept the Terms & Conditions and Privacy Policy.'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    setState(() => _isLoading = true);
+
+    try {
+      final repository = AuthRepositoryImpl(
+        remoteDataSource: AuthRemoteDataSourceImpl(),
+      );
+      await repository.createAccount(
+        name: name,
+        email: email,
+        password: password,
+        department: _selectedDepartment ?? 'Manufacturing',
+        role: _selectedRole ?? 'Operator',
+      );
+
+      if (mounted) {
+        NavigationService.replaceWith(RouteNames.mainLayout);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.toString().replaceAll('Exception: ', '')),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,31 +187,31 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               const SizedBox(height: 32),
 
               // Fields
-              _buildTextField('Full Name', Icons.person_outline),
+              _buildTextField('Full Name', Icons.person_outline, _nameController),
               const SizedBox(height: 16),
-              _buildTextField('Employee ID', Icons.badge_outlined),
+              _buildTextField('Employee ID', Icons.badge_outlined, _employeeIdController),
               const SizedBox(height: 16),
-              _buildTextField('Email Address', Icons.mail_outline),
+              _buildTextField('Email Address', Icons.mail_outline, _emailController, keyboardType: TextInputType.emailAddress),
               const SizedBox(height: 16),
-              _buildTextField('Phone Number', Icons.phone_outlined),
+              _buildTextField('Phone Number', Icons.phone_outlined, _phoneController, keyboardType: TextInputType.phone),
               const SizedBox(height: 16),
               
-              _buildDropdown('Department', Icons.business_outlined, _selectedDepartment, (val) {
+              _buildDropdown('Department', Icons.business_outlined, _departments, _selectedDepartment, (val) {
                 setState(() => _selectedDepartment = val);
               }),
               const SizedBox(height: 16),
               
-              _buildDropdown('Role', Icons.person_outline, _selectedRole, (val) {
+              _buildDropdown('Role', Icons.person_outline, _roles, _selectedRole, (val) {
                 setState(() => _selectedRole = val);
               }),
               const SizedBox(height: 16),
 
-              _buildPasswordField('Password', _obscurePassword, () {
+              _buildPasswordField('Password', _passwordController, _obscurePassword, () {
                 setState(() => _obscurePassword = !_obscurePassword);
               }),
               const SizedBox(height: 16),
               
-              _buildPasswordField('Confirm Password', _obscureConfirmPassword, () {
+              _buildPasswordField('Confirm Password', _confirmPasswordController, _obscureConfirmPassword, () {
                 setState(() => _obscureConfirmPassword = !_obscureConfirmPassword);
               }),
               const SizedBox(height: 24),
@@ -146,14 +263,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               ),
               const SizedBox(height: 24),
 
-              // Create Account Button (Labeled LOGIN in design)
+              // Create Account Button
               SizedBox(
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: () {
-                    NavigationService.replaceWith(RouteNames.mainLayout);
-                  },
+                  onPressed: _isLoading ? null : _handleCreateAccount,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
@@ -161,14 +276,23 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                     ),
                     elevation: 0,
                   ),
-                  child: Text(
-                    'CREATE ACCOUNT', // Used this instead of LOGIN to make sense
-                    style: GoogleFonts.inter(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
+                  child: _isLoading
+                      ? const SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2.5,
+                          ),
+                        )
+                      : Text(
+                          'CREATE ACCOUNT',
+                          style: GoogleFonts.inter(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(height: 16),
@@ -177,7 +301,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
               Center(
                 child: GestureDetector(
                   onTap: () {
-                    Navigator.pop(context); // Go back to login
+                    Navigator.pop(context);
                   },
                   child: RichText(
                     text: TextSpan(
@@ -223,8 +347,15 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     );
   }
 
-  Widget _buildTextField(String hint, IconData icon) {
+  Widget _buildTextField(
+    String hint,
+    IconData icon,
+    TextEditingController controller, {
+    TextInputType keyboardType = TextInputType.text,
+  }) {
     return TextField(
+      controller: controller,
+      keyboardType: keyboardType,
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(color: Colors.grey, fontWeight: FontWeight.w400),
@@ -242,7 +373,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     );
   }
 
-  Widget _buildDropdown(String hint, IconData icon, String? value, Function(String?) onChanged) {
+  Widget _buildDropdown(
+    String hint,
+    IconData icon,
+    List<String> items,
+    String? value,
+    Function(String?) onChanged,
+  ) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
@@ -261,7 +398,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           ),
           isExpanded: true,
           icon: const Icon(Icons.keyboard_arrow_down, color: Colors.grey),
-          items: ['Option 1', 'Option 2'].map((String val) {
+          items: items.map((String val) {
             return DropdownMenuItem<String>(
               value: val,
               child: Text(val),
@@ -273,8 +410,14 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     );
   }
 
-  Widget _buildPasswordField(String hint, bool obscure, VoidCallback onToggle) {
+  Widget _buildPasswordField(
+    String hint,
+    TextEditingController controller,
+    bool obscure,
+    VoidCallback onToggle,
+  ) {
     return TextField(
+      controller: controller,
       obscureText: obscure,
       decoration: InputDecoration(
         hintText: hint,

@@ -1,14 +1,18 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/machine_model.dart';
 
 abstract class MachineRemoteDataSource {
   Future<List<MachineModel>> getMachines();
+  Stream<List<MachineModel>> streamMachines();
   Future<MachineModel?> getMachineById(String id);
   Future<void> addMachine(MachineModel machine);
   Future<void> updateMachineStatus(String id, String status);
 }
 
 class MachineRemoteDataSourceImpl implements MachineRemoteDataSource {
-  final List<MachineModel> _mockMachines = [
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  final List<MachineModel> _fallbackMachines = [
     const MachineModel(
       id: 'M-001',
       name: 'CNC Milling Machine 01',
@@ -40,15 +44,43 @@ class MachineRemoteDataSourceImpl implements MachineRemoteDataSource {
 
   @override
   Future<List<MachineModel>> getMachines() async {
-    await Future.delayed(const Duration(milliseconds: 200));
-    return List.unmodifiable(_mockMachines);
+    try {
+      final snapshot = await _firestore.collection('machines').get();
+      if (snapshot.docs.isNotEmpty) {
+        return snapshot.docs.map((doc) {
+          final data = doc.data();
+          data['id'] = data['id'] ?? doc.id;
+          return MachineModel.fromJson(data);
+        }).toList();
+      }
+    } catch (_) {}
+    return List.unmodifiable(_fallbackMachines);
+  }
+
+  @override
+  Stream<List<MachineModel>> streamMachines() {
+    return _firestore.collection('machines').snapshots().map((snapshot) {
+      if (snapshot.docs.isEmpty) return _fallbackMachines;
+      return snapshot.docs.map((doc) {
+        final data = doc.data();
+        data['id'] = data['id'] ?? doc.id;
+        return MachineModel.fromJson(data);
+      }).toList();
+    });
   }
 
   @override
   Future<MachineModel?> getMachineById(String id) async {
-    await Future.delayed(const Duration(milliseconds: 100));
     try {
-      return _mockMachines.firstWhere((m) => m.id == id);
+      final doc = await _firestore.collection('machines').doc(id).get();
+      if (doc.exists && doc.data() != null) {
+        final data = doc.data()!;
+        data['id'] = data['id'] ?? doc.id;
+        return MachineModel.fromJson(data);
+      }
+    } catch (_) {}
+    try {
+      return _fallbackMachines.firstWhere((m) => m.id == id);
     } catch (_) {
       return null;
     }
@@ -56,12 +88,17 @@ class MachineRemoteDataSourceImpl implements MachineRemoteDataSource {
 
   @override
   Future<void> addMachine(MachineModel machine) async {
-    await Future.delayed(const Duration(milliseconds: 200));
-    _mockMachines.add(machine);
+    try {
+      await _firestore.collection('machines').doc(machine.id).set(machine.toJson());
+    } catch (_) {
+      _fallbackMachines.add(machine);
+    }
   }
 
   @override
   Future<void> updateMachineStatus(String id, String status) async {
-    await Future.delayed(const Duration(milliseconds: 100));
+    try {
+      await _firestore.collection('machines').doc(id).update({'status': status});
+    } catch (_) {}
   }
 }

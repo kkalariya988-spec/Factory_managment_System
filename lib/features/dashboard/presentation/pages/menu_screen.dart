@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:factory_monitering/app/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -130,7 +131,8 @@ class _MenuScreenState extends State<MenuScreen> {
               const SizedBox(height: 32),
               Center(
                 child: TextButton.icon(
-                  onPressed: () {
+                  onPressed: () async {
+                    await FirebaseAuth.instance.signOut();
                     NavigationService.replaceWith(RouteNames.login);
                   },
                   icon: const Icon(Icons.logout, color: Colors.red),

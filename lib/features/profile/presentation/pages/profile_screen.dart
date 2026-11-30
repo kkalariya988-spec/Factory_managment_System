@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:factory_monitering/app/router/route_names.dart';
@@ -156,7 +157,8 @@ class ProfileScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton.icon(
-                  onPressed: () {
+                  onPressed: () async {
+                    await FirebaseAuth.instance.signOut();
                     NavigationService.replaceWith(RouteNames.login);
                   },
                   icon: const Icon(Icons.logout, color: Colors.white),

@@ -58,6 +58,7 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<void> logout() async {
+    await remoteDataSource.logout();
     _currentUser = null;
   }
 

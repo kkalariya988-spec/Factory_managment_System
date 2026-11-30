@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:factory_monitering/app/router/route_names.dart';
 import 'package:factory_monitering/core/services/navigation_service.dart';
+import '../../data/datasources/auth_remote_datasource.dart';
+import '../../data/repositories/auth_repository_impl.dart';
 
 class EmployeeIdLoginScreen extends StatefulWidget {
   const EmployeeIdLoginScreen({super.key});
@@ -12,8 +14,58 @@ class EmployeeIdLoginScreen extends StatefulWidget {
 }
 
 class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
+  final TextEditingController _employeeIdController = TextEditingController(text: 'EMP-1001');
+  final TextEditingController _passwordController = TextEditingController(text: 'password123');
   bool _obscurePassword = true;
   bool _rememberMe = false;
+  bool _isLoading = false;
+
+  @override
+  void dispose() {
+    _employeeIdController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _handleEmployeeLogin() async {
+    final employeeId = _employeeIdController.text.trim();
+    final password = _passwordController.text;
+
+    if (employeeId.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please enter both Employee ID and password.'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    setState(() => _isLoading = true);
+
+    try {
+      final repository = AuthRepositoryImpl(
+        remoteDataSource: AuthRemoteDataSourceImpl(),
+      );
+      await repository.loginWithEmployeeId(employeeId, password);
+      if (mounted) {
+        NavigationService.replaceWith(RouteNames.mainLayout);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.toString().replaceAll('Exception: ', '')),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +91,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
                 style: GoogleFonts.inter(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xFF111827), // Dark text
+                  color: const Color(0xFF111827),
                   height: 1.2,
                 ),
               ),
@@ -48,7 +100,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
                 style: GoogleFonts.inter(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primary, // Primary Blue
+                  color: AppColors.primary,
                   height: 1.2,
                 ),
               ),
@@ -65,7 +117,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Please sign in to continue',
+                'Please sign in to continue with Employee ID',
                 style: GoogleFonts.inter(
                   fontSize: 16,
                   color: Colors.grey[600],
@@ -77,8 +129,9 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
               _buildLabel('Employee ID', Icons.person_outline),
               const SizedBox(height: 8),
               TextField(
+                controller: _employeeIdController,
                 decoration: InputDecoration(
-                  hintText: 'Enter your email or employee ID',
+                  hintText: 'Enter your employee ID',
                   hintStyle: const TextStyle(color: Colors.grey),
                   prefixIcon: const Icon(Icons.person_outline, color: Colors.grey),
                   contentPadding: const EdgeInsets.symmetric(vertical: 16),
@@ -98,6 +151,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
               _buildLabel('Password', Icons.lock_outline),
               const SizedBox(height: 8),
               TextField(
+                controller: _passwordController,
                 obscureText: _obscurePassword,
                 decoration: InputDecoration(
                   hintText: 'Enter your password',
@@ -182,9 +236,7 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: () {
-                    NavigationService.replaceWith(RouteNames.mainLayout);
-                  },
+                  onPressed: _isLoading ? null : _handleEmployeeLogin,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     shape: RoundedRectangleBorder(
@@ -192,14 +244,23 @@ class _EmployeeIdLoginScreenState extends State<EmployeeIdLoginScreen> {
                     ),
                     elevation: 0,
                   ),
-                  child: Text(
-                    'LOGIN',
-                    style: GoogleFonts.inter(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
+                  child: _isLoading
+                      ? const SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2.5,
+                          ),
+                        )
+                      : Text(
+                          'LOGIN',
+                          style: GoogleFonts.inter(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
                 ),
               ),
               
